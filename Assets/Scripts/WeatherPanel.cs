@@ -97,8 +97,10 @@ public class WeatherPanel : MonoBehaviour
 
             if (weatherIcon != null)
             {
-                weatherIcon.sprite = icon;
-                weatherIcon.enabled = icon != null;
+                if (icon != null)
+                    weatherIcon.sprite = icon;
+
+                weatherIcon.enabled = true;
             }
         }
     }
@@ -149,5 +151,10 @@ public class WeatherPanel : MonoBehaviour
 
         icon = cloudyIcon;
         return "Unknown conditions";
+    }
+
+    public void ExitApplication()
+    {
+    Application.Quit();
     }
 }
